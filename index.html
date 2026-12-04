@@ -1,17 +1,13 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>YusufiX | Resmi Bağlantılar & Oyun Dünyası</title>
-    <!-- Favicon using the logo -->
-    <link rel="icon" type="image/png" href="https://www.designarena.ai/u/62b90fec-05a1-4552-a78b-2c3c0e076932">
-    <!-- Google Fonts -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>YusufiX</title>
+    <link id="siteFavicon" rel="icon" type="image/png" href="https://unavatar.io/youtube/UClL2qLwiyBtstjTzktPTupQ">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
     <script>
@@ -41,38 +37,48 @@
             --glow-gold: #ffb700;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: #070913;
             color: #ffffff;
             font-family: 'Outfit', sans-serif;
-            overflow-x: hidden;
-            min-height: 100vh;
+            overflow-x: clip;
+            min-height: 100dvh;
+            padding-bottom: max(2rem, env(safe-area-inset-bottom));
         }
 
-        /* Ambient background glow split */
         .bg-lightning-left {
             position: fixed;
-            top: -20%;
+            top: -15%;
             left: -15%;
-            width: 60vw;
-            height: 60vw;
+            width: 75vw;
+            height: 75vw;
+            max-width: 780px;
+            max-height: 780px;
             background: radial-gradient(circle, rgba(0, 150, 255, 0.18) 0%, rgba(0, 50, 180, 0.05) 50%, transparent 70%);
             z-index: 0;
             pointer-events: none;
-            filter: blur(50px);
+            filter: blur(48px);
+            will-change: transform, opacity;
             animation: pulseLeft 6s ease-in-out infinite alternate;
         }
 
         .bg-lightning-right {
             position: fixed;
-            top: -20%;
+            top: -15%;
             right: -15%;
-            width: 60vw;
-            height: 60vw;
+            width: 75vw;
+            height: 75vw;
+            max-width: 780px;
+            max-height: 780px;
             background: radial-gradient(circle, rgba(255, 170, 0, 0.16) 0%, rgba(255, 90, 0, 0.05) 50%, transparent 70%);
             z-index: 0;
             pointer-events: none;
-            filter: blur(50px);
+            filter: blur(48px);
+            will-change: transform, opacity;
             animation: pulseRight 7s ease-in-out infinite alternate;
         }
 
@@ -86,7 +92,6 @@
             100% { opacity: 0.9; transform: scale(1.15) translateY(-20px); }
         }
 
-        /* Avatar 3D & Glowing Frame */
         .avatar-container {
             position: relative;
             perspective: 1000px;
@@ -98,6 +103,7 @@
             padding: 5px;
             background: linear-gradient(135deg, #00d2ff 0%, #0044ff 40%, #ff6a00 70%, #ffc400 100%);
             box-shadow: 0 0 35px rgba(0, 210, 255, 0.4), 0 0 50px rgba(255, 180, 0, 0.35);
+            will-change: transform, filter;
             animation: rotateBorder 8s linear infinite;
         }
 
@@ -113,7 +119,6 @@
             100% { filter: drop-shadow(0 0 25px rgba(0, 210, 255, 0.6)) hue-rotate(0deg); }
         }
 
-        /* Animated Title Gradient */
         .title-gradient {
             background: linear-gradient(90deg, #00e1ff 0%, #ffffff 50%, #ffbb00 100%);
             -webkit-background-clip: text;
@@ -121,15 +126,16 @@
             text-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
         }
 
-        /* Cyberpunk Button Styles */
         .cyber-btn {
             position: relative;
             background: rgba(15, 20, 38, 0.85);
             backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(255, 255, 255, 0.1);
             transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             overflow: hidden;
             cursor: pointer;
+            touch-action: manipulation;
         }
 
         .cyber-btn::before {
@@ -147,11 +153,24 @@
             left: 100%;
         }
 
-        .cyber-btn:hover {
-            transform: translateY(-4px) scale(1.015);
+        @media (hover: hover) {
+            .cyber-btn:hover {
+                transform: translateY(-4px) scale(1.015);
+            }
         }
 
-        /* Specific Button Accents */
+        .cyber-btn:active {
+            transform: scale(0.985);
+        }
+
+        .btn-youtube:hover {
+            border-color: #FF0000;
+            box-shadow: 0 10px 25px -5px rgba(255, 0, 0, 0.48), inset 0 0 15px rgba(255, 0, 0, 0.22);
+        }
+        .btn-youtube .icon-box {
+            background: linear-gradient(135deg, #ff2a2a, #cc0000);
+        }
+
         .btn-instagram:hover {
             border-color: #E1306C;
             box-shadow: 0 10px 25px -5px rgba(225, 48, 108, 0.45), inset 0 0 15px rgba(225, 48, 108, 0.2);
@@ -201,7 +220,6 @@
             background: linear-gradient(135deg, #ff9900, #ff5500);
         }
 
-        /* Category Header Line */
         .cyber-divider {
             display: flex;
             align-items: center;
@@ -214,10 +232,10 @@
             border-bottom: 1px dashed rgba(255, 255, 255, 0.2);
         }
         .cyber-divider:not(:empty)::before {
-            margin-right: 1.25em;
+            margin-right: 1em;
         }
         .cyber-divider:not(:empty)::after {
-            margin-left: 1.25em;
+            margin-left: 1em;
         }
 
         @keyframes pulseGlow {
@@ -228,7 +246,6 @@
             animation: pulseGlow 2s infinite ease-in-out;
         }
 
-        /* Toast notification */
         #toast {
             transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
             transform: translateY(100px);
@@ -239,13 +256,14 @@
             opacity: 1;
         }
 
-        /* Modal backdrop & animation */
         #requestModal {
             transition: opacity 0.3s ease, visibility 0.3s ease;
         }
         .modal-content {
             transform: scale(0.95);
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-height: calc(100dvh - 2rem);
+            overflow-y: auto;
         }
         #requestModal:not(.hidden) .modal-content {
             transform: scale(1);
@@ -267,31 +285,27 @@
         }
     </style>
 </head>
-<body class="relative flex flex-col justify-between items-center px-4 py-8 md:py-14 select-none">
+<body class="relative flex flex-col justify-between items-center px-3.5 sm:px-6 py-6 sm:py-10 lg:py-14 select-none">
 
-    <!-- Canvas for lightning interactive sparks -->
     <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
 
-    <!-- Background Atmospheric Lighting -->
     <div class="bg-lightning-left"></div>
     <div class="bg-lightning-right"></div>
 
-    <!-- Main Container -->
-    <main class="w-full max-w-lg z-10 flex flex-col items-center">
+    <main class="w-full max-w-lg lg:max-w-xl z-10 flex flex-col items-center">
 
-        <!-- Top Status Badge -->
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-6 fade-in-up shadow-lg shadow-cyan-950/20">
+        <div class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-5 sm:mb-6 fade-in-up shadow-lg shadow-cyan-950/20">
             <span class="w-2.5 h-2.5 rounded-full bg-green-400 pulse-live shadow-[0_0_8px_#4ade80]"></span>
-            <span class="text-xs font-semibold tracking-wider uppercase text-cyan-200">Kanal & Topluluk Portalı</span>
+            <span class="text-[11px] sm:text-xs font-semibold tracking-wider uppercase text-cyan-200">Kanal & Topluluk Portalı</span>
         </div>
 
-        <!-- Channel Main Logo / Avatar Section -->
-        <div class="avatar-container mb-5 fade-in-up" style="animation-delay: 0.1s;">
-            <div class="avatar-frame p-1.5 w-36 h-36 md:w-44 md:h-44 flex items-center justify-center cursor-pointer transition-transform duration-500 hover:scale-105" id="logoCard">
+        <div class="avatar-container mb-4 sm:mb-5 fade-in-up" style="animation-delay: 0.1s;">
+            <div class="avatar-frame p-1.5 w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 flex items-center justify-center cursor-pointer transition-transform duration-500 hover:scale-105" id="logoCard">
                 <div class="avatar-inner w-full h-full relative">
-                    <img 
-                        src="https://www.designarena.ai/u/62b90fec-05a1-4552-a78b-2c3c0e076932" 
-                        alt="YusufiX Logo" 
+                    <img
+                        id="channelAvatar"
+                        src="https://unavatar.io/youtube/UClL2qLwiyBtstjTzktPTupQ"
+                        alt="YusufiX YouTube Profil Fotoğrafı"
                         class="w-full h-full object-cover select-none pointer-events-none"
                     />
                     <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/10 to-transparent pointer-events-none"></div>
@@ -299,134 +313,142 @@
             </div>
         </div>
 
-        <!-- Titles & Branding -->
-        <div class="text-center mb-8 fade-in-up" style="animation-delay: 0.2s;">
+        <div class="text-center mb-6 sm:mb-8 fade-in-up px-2" style="animation-delay: 0.2s;">
             <div class="flex items-center justify-center gap-2 mb-1">
-                <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight font-gaming uppercase title-gradient">
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight font-gaming title-gradient">
                     YusufiX
                 </h1>
-                <span class="text-brandBlue text-xl" title="Onaylı İçerik Üreticisi">
-                    <i class="fa-solid fa-circle-check"></i>
-                </span>
             </div>
-            <h2 class="text-lg md:text-xl font-medium text-gray-300 font-sans tracking-wide">
+            <h2 class="text-base sm:text-lg md:text-xl font-medium text-gray-300 font-sans tracking-wide">
                 <span class="text-brandGold font-semibold">YusufiX</span> İletişim & Sosyal Medya
             </h2>
-            <p class="text-xs text-gray-400 mt-1 max-w-xs mx-auto">
+            <p class="text-xs sm:text-sm text-gray-400 mt-1 max-w-xs sm:max-w-sm mx-auto">
                 Tüm resmi bağlantılar, speedrun profili ve topluluk sunucusu tek adreste!
             </p>
         </div>
 
-        <!-- Action Quick Utilities (Share & Sound) -->
-        <div class="flex items-center gap-3 mb-6 w-full justify-center fade-in-up" style="animation-delay: 0.25s;">
-            <button id="copyLinkBtn" class="px-4 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-cyan-400/50 hover:bg-cyan-500/10 text-xs text-gray-300 transition-all flex items-center gap-2 cursor-pointer">
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-5 sm:mb-6 w-full justify-center fade-in-up" style="animation-delay: 0.25s;">
+            <button id="copyLinkBtn" class="min-h-[40px] px-3.5 sm:px-4 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-cyan-400/50 hover:bg-cyan-500/10 text-xs text-gray-300 transition-all flex items-center gap-2 cursor-pointer">
                 <i class="fa-regular fa-clone text-brandBlue"></i>
                 <span>Profili Kopyala</span>
             </button>
-            <button id="soundToggle" class="px-4 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-amber-400/50 hover:bg-amber-500/10 text-xs text-gray-300 transition-all flex items-center gap-2 cursor-pointer">
+            <button id="soundToggle" class="min-h-[40px] px-3.5 sm:px-4 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:border-amber-400/50 hover:bg-amber-500/10 text-xs text-gray-300 transition-all flex items-center gap-2 cursor-pointer">
                 <i class="fa-solid fa-volume-high text-brandGold" id="soundIcon"></i>
                 <span id="soundText">Ses: Açık</span>
             </button>
         </div>
 
-        <!-- MAIN LINKS LIST -->
-        <div class="w-full space-y-3.5 fade-in-up" style="animation-delay: 0.3s;">
-            
-            <!-- 1. Instagram Button -->
-            <a href="https://www.instagram.com/yusufix296/" target="_blank" rel="noopener noreferrer" 
-               class="cyber-btn btn-instagram group w-full p-3.5 rounded-2xl flex items-center justify-between text-left">
-                <div class="flex items-center gap-4">
-                    <div class="icon-box w-12 h-12 rounded-xl flex items-center justify-center text-white text-2xl shadow-lg transition-transform group-hover:scale-110 group-hover:rotate-6">
+        <div class="w-full space-y-3 sm:space-y-3.5 fade-in-up" style="animation-delay: 0.3s;">
+
+            <a href="https://www.youtube.com/channel/UClL2qLwiyBtstjTzktPTupQ" target="_blank" rel="noopener noreferrer"
+               class="cyber-btn btn-youtube group w-full p-3 sm:p-3.5 rounded-2xl flex items-center justify-between text-left">
+                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                    <div class="icon-box w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center text-white text-xl sm:text-2xl shadow-lg transition-transform group-hover:scale-110 group-hover:rotate-6">
+                        <i class="fa-brands fa-youtube"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="text-xs sm:text-sm font-semibold text-gray-400 uppercase tracking-wider font-gaming truncate">Video & Yayınlar</div>
+                        <div class="text-sm sm:text-base md:text-lg font-bold text-white group-hover:text-red-400 transition-colors truncate">
+                            YouTube Kanalım
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-gray-400 group-hover:text-red-400 transition-all pr-1 sm:pr-2 shrink-0">
+                    <i class="fa-brands fa-youtube text-lg hidden sm:inline opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-sm transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                </div>
+            </a>
+
+            <a href="https://www.instagram.com/yusufix296/" target="_blank" rel="noopener noreferrer"
+               class="cyber-btn btn-instagram group w-full p-3 sm:p-3.5 rounded-2xl flex items-center justify-between text-left">
+                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                    <div class="icon-box w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center text-white text-xl sm:text-2xl shadow-lg transition-transform group-hover:scale-110 group-hover:rotate-6">
                         <i class="fa-brands fa-instagram"></i>
                     </div>
-                    <div>
-                        <div class="text-sm font-semibold text-gray-400 uppercase tracking-wider font-gaming">Sosyal Medya</div>
-                        <div class="text-base md:text-lg font-bold text-white group-hover:text-pink-400 transition-colors">
+                    <div class="min-w-0">
+                        <div class="text-xs sm:text-sm font-semibold text-gray-400 uppercase tracking-wider font-gaming truncate">Sosyal Medya</div>
+                        <div class="text-sm sm:text-base md:text-lg font-bold text-white group-hover:text-pink-400 transition-colors truncate">
                             Instagram
                         </div>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 text-gray-400 group-hover:text-pink-400 transition-all pr-2">
+                <div class="flex items-center gap-2 text-gray-400 group-hover:text-pink-400 transition-all pr-1 sm:pr-2 shrink-0">
                     <span class="text-xs font-medium hidden sm:inline opacity-0 group-hover:opacity-100 transition-opacity">@yusufix296</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-sm transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
                 </div>
             </a>
 
-            <!-- 2. Discord Button -->
-            <a href="https://discord.gg/zBeZ68GPTC" target="_blank" rel="noopener noreferrer" 
-               class="cyber-btn btn-discord group w-full p-3.5 rounded-2xl flex items-center justify-between text-left">
-                <div class="flex items-center gap-4">
-                    <div class="icon-box w-12 h-12 rounded-xl flex items-center justify-center text-white text-2xl shadow-lg transition-transform group-hover:scale-110 group-hover:-rotate-6">
+            <a href="https://discord.gg/zBeZ68GPTC" target="_blank" rel="noopener noreferrer"
+               class="cyber-btn btn-discord group w-full p-3 sm:p-3.5 rounded-2xl flex items-center justify-between text-left">
+                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                    <div class="icon-box w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center text-white text-xl sm:text-2xl shadow-lg transition-transform group-hover:scale-110 group-hover:-rotate-6">
                         <i class="fa-brands fa-discord"></i>
                     </div>
-                    <div>
-                        <div class="text-sm font-semibold text-gray-400 uppercase tracking-wider font-gaming">Topluluk & Sohbet</div>
-                        <div class="text-base md:text-lg font-bold text-white group-hover:text-indigo-400 transition-colors">
+                    <div class="min-w-0">
+                        <div class="text-xs sm:text-sm font-semibold text-gray-400 uppercase tracking-wider font-gaming truncate">Topluluk & Sohbet</div>
+                        <div class="text-sm sm:text-base md:text-lg font-bold text-white group-hover:text-indigo-400 transition-colors truncate">
                             Discord Sunucusu
                         </div>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 text-gray-400 group-hover:text-indigo-400 transition-all pr-2">
+                <div class="flex items-center gap-2 text-gray-400 group-hover:text-indigo-400 transition-all pr-1 sm:pr-2 shrink-0">
                     <span class="text-xs font-medium hidden sm:inline opacity-0 group-hover:opacity-100 transition-opacity">Katıl</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-sm transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
                 </div>
             </a>
 
-            <!-- 3. GitHub Button -->
-            <a href="https://github.com/YusufiX-296" target="_blank" rel="noopener noreferrer" 
-               class="cyber-btn btn-github group w-full p-3.5 rounded-2xl flex items-center justify-between text-left">
-                <div class="flex items-center gap-4">
-                    <div class="icon-box w-12 h-12 rounded-xl flex items-center justify-center text-white text-2xl shadow-lg transition-transform group-hover:scale-110 group-hover:rotate-6">
+            <a href="https://github.com/YusufiX-296" target="_blank" rel="noopener noreferrer"
+               class="cyber-btn btn-github group w-full p-3 sm:p-3.5 rounded-2xl flex items-center justify-between text-left">
+                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                    <div class="icon-box w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center text-white text-xl sm:text-2xl shadow-lg transition-transform group-hover:scale-110 group-hover:rotate-6">
                         <i class="fa-brands fa-github"></i>
                     </div>
-                    <div>
-                        <div class="text-sm font-semibold text-gray-400 uppercase tracking-wider font-gaming">Yazılım & Projeler</div>
-                        <div class="text-base md:text-lg font-bold text-white group-hover:text-gray-100 transition-colors">
+                    <div class="min-w-0">
+                        <div class="text-xs sm:text-sm font-semibold text-gray-400 uppercase tracking-wider font-gaming truncate">Yazılım & Projeler</div>
+                        <div class="text-sm sm:text-base md:text-lg font-bold text-white group-hover:text-gray-100 transition-colors truncate">
                             GitHub
                         </div>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 text-gray-400 group-hover:text-white transition-all pr-2">
+                <div class="flex items-center gap-2 text-gray-400 group-hover:text-white transition-all pr-1 sm:pr-2 shrink-0">
                     <span class="text-xs font-medium hidden sm:inline opacity-0 group-hover:opacity-100 transition-opacity">@YusufiX-296</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-sm transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
                 </div>
             </a>
 
-            <!-- 4. Speedrun.com Button -->
-            <a href="https://www.speedrun.com/users/YusufiX296" target="_blank" rel="noopener noreferrer" 
-               class="cyber-btn btn-speedrun group w-full p-3.5 rounded-2xl flex items-center justify-between text-left">
-                <div class="flex items-center gap-4">
-                    <div class="icon-box w-12 h-12 rounded-xl flex items-center justify-center text-white text-2xl shadow-lg transition-transform group-hover:scale-110 group-hover:-rotate-6">
+            <a href="https://www.speedrun.com/users/YusufiX296" target="_blank" rel="noopener noreferrer"
+               class="cyber-btn btn-speedrun group w-full p-3 sm:p-3.5 rounded-2xl flex items-center justify-between text-left">
+                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                    <div class="icon-box w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center text-white text-xl sm:text-2xl shadow-lg transition-transform group-hover:scale-110 group-hover:-rotate-6">
                         <i class="fa-solid fa-stopwatch-20"></i>
                     </div>
-                    <div>
-                        <div class="text-sm font-semibold text-gray-400 uppercase tracking-wider font-gaming">Rekorlar & Sıralama</div>
-                        <div class="text-base md:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">
+                    <div class="min-w-0">
+                        <div class="text-xs sm:text-sm font-semibold text-gray-400 uppercase tracking-wider font-gaming truncate">Rekorlar & Sıralama</div>
+                        <div class="text-sm sm:text-base md:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors truncate">
                             Speedrun.com
                         </div>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 text-gray-400 group-hover:text-cyan-300 transition-all pr-2">
+                <div class="flex items-center gap-2 text-gray-400 group-hover:text-cyan-300 transition-all pr-1 sm:pr-2 shrink-0">
                     <span class="text-xs font-medium hidden sm:inline opacity-0 group-hover:opacity-100 transition-opacity">Skor Tablosu</span>
                     <i class="fa-solid fa-arrow-up-right-from-square text-sm transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
                 </div>
             </a>
 
-            <!-- 5. Video İstek Button -->
-            <button id="openRequestModal" 
-               class="cyber-btn btn-request group w-full p-3.5 rounded-2xl flex items-center justify-between text-left">
-                <div class="flex items-center gap-4">
-                    <div class="icon-box w-12 h-12 rounded-xl flex items-center justify-center text-white text-2xl shadow-lg transition-transform group-hover:scale-110 group-hover:rotate-6">
+            <button id="openRequestModal"
+               class="cyber-btn btn-request group w-full p-3 sm:p-3.5 rounded-2xl flex items-center justify-between text-left">
+                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                    <div class="icon-box w-11 h-11 sm:w-12 sm:h-12 shrink-0 rounded-xl flex items-center justify-center text-white text-xl sm:text-2xl shadow-lg transition-transform group-hover:scale-110 group-hover:rotate-6">
                         <i class="fa-solid fa-film"></i>
                     </div>
-                    <div>
-                        <div class="text-sm font-semibold text-gray-400 uppercase tracking-wider font-gaming">Fikir & Öneri</div>
-                        <div class="text-base md:text-lg font-bold text-white group-hover:text-amber-300 transition-colors">
+                    <div class="min-w-0">
+                        <div class="text-xs sm:text-sm font-semibold text-gray-400 uppercase tracking-wider font-gaming truncate">Fikir & Öneri</div>
+                        <div class="text-sm sm:text-base md:text-lg font-bold text-white group-hover:text-amber-300 transition-colors truncate">
                             Video İstek Gönder
                         </div>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 text-gray-400 group-hover:text-amber-300 transition-all pr-2">
+                <div class="flex items-center gap-2 text-gray-400 group-hover:text-amber-300 transition-all pr-1 sm:pr-2 shrink-0">
                     <span class="text-xs font-medium hidden sm:inline opacity-0 group-hover:opacity-100 transition-opacity">Öneride Bulun</span>
                     <i class="fa-solid fa-plus text-sm transform group-hover:rotate-90 transition-transform"></i>
                 </div>
@@ -434,99 +456,76 @@
 
         </div>
 
-        <!-- CATEGORY SECTION: Oynadığım Oyunlar -->
-        <div class="w-full mt-10 mb-4 fade-in-up" style="animation-delay: 0.4s;">
-            
-            <div class="cyber-divider font-gaming text-sm tracking-widest uppercase font-bold text-amber-400/90 mb-4">
+        <div class="w-full mt-8 sm:mt-10 mb-4 fade-in-up" style="animation-delay: 0.4s;">
+
+            <div class="cyber-divider font-gaming text-xs sm:text-sm tracking-widest uppercase font-bold text-amber-400/90 mb-4">
                 <span class="flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300">
                     <i class="fa-solid fa-gamepad text-amber-400"></i>
                     Oynadığım Oyunlar
                 </span>
             </div>
 
-            <!-- Super Bear Adventure Game Card / Button -->
             <a href="https://superbearadventure.com" target="_blank" rel="noopener noreferrer"
-               class="cyber-btn btn-game group w-full p-4 rounded-2xl flex items-center justify-between text-left border border-amber-500/30">
-                <div class="flex items-center gap-4">
-                    <div class="icon-box w-13 h-13 p-2.5 rounded-xl flex items-center justify-center text-white text-2xl shadow-lg transition-transform group-hover:scale-110 group-hover:rotate-6">
-                        <i class="fa-solid fa-paw text-2xl"></i>
+               class="cyber-btn btn-game group w-full p-3.5 sm:p-4 rounded-2xl flex items-center justify-between text-left border border-amber-500/30">
+                <div class="flex items-center gap-3 sm:gap-4 min-w-0">
+                    <div class="icon-box w-12 h-12 sm:w-13 sm:h-13 p-2.5 shrink-0 rounded-xl flex items-center justify-center text-white text-xl sm:text-2xl shadow-lg transition-transform group-hover:scale-110 group-hover:rotate-6">
+                        <i class="fa-solid fa-paw text-xl sm:text-2xl"></i>
                     </div>
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-base md:text-lg font-bold text-white group-hover:text-amber-400 transition-colors">
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-sm sm:text-base md:text-lg font-bold text-white group-hover:text-amber-400 transition-colors truncate">
                                 Super Bear Adventure
                             </span>
                             <span class="bg-amber-400/20 text-amber-300 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-400/30">
                                 Favori
                             </span>
                         </div>
-                        <div class="text-xs text-gray-400 mt-0.5">
+                        <div class="text-xs text-gray-400 mt-0.5 truncate">
                             Resmi Oyunu & Dünyasını İncele
                         </div>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 text-amber-400 pr-2">
+                <div class="flex items-center gap-2 text-amber-400 pr-1 sm:pr-2 shrink-0">
                     <span class="text-xs font-semibold hidden sm:inline opacity-0 group-hover:opacity-100 transition-opacity">Siteyi Aç</span>
                     <i class="fa-solid fa-chevron-right text-sm transform group-hover:translate-x-1 transition-transform"></i>
                 </div>
             </a>
-            
-        </div>
 
-        <!-- YouTube Direct Channel Quick View / Subscribe Card -->
-        <div class="w-full mt-4 p-4 rounded-2xl bg-red-600/10 border border-red-500/20 flex items-center justify-between backdrop-blur-md fade-in-up" style="animation-delay: 0.45s;">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center text-white shadow-lg shadow-red-600/30">
-                    <i class="fa-brands fa-youtube text-xl"></i>
-                </div>
-                <div>
-                    <div class="text-sm font-bold text-white font-gaming">YouTube Kanalım</div>
-                    <div class="text-xs text-gray-400">Yeni videolar ve canlı yayınlar</div>
-                </div>
-            </div>
-            <a href="https://www.youtube.com/@YusufiX-296" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs tracking-wide transition-all shadow-md hover:shadow-red-600/50 flex items-center gap-1.5">
-                <i class="fa-solid fa-play text-[10px]"></i>
-                <span>İzle</span>
-            </a>
         </div>
 
     </main>
 
-    <!-- VIDEO İSTEK MODAL (AÇILIR PENCERE) -->
-    <div id="requestModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md hidden">
-        <div class="modal-content w-full max-w-md bg-[#0e1326] border border-cyan-500/30 rounded-2xl p-6 shadow-2xl shadow-cyan-500/10 relative">
-            
-            <!-- Kapatma Butonu -->
-            <button id="closeModal" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center">
+    <div id="requestModal" class="fixed inset-0 z-50 flex items-center justify-center p-3.5 sm:p-4 bg-black/80 backdrop-blur-md hidden">
+        <div class="modal-content w-full max-w-md bg-[#0e1326] border border-cyan-500/30 rounded-2xl p-5 sm:p-6 shadow-2xl shadow-cyan-500/10 relative">
+
+            <button id="closeModal" class="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors w-9 h-9 rounded-lg bg-white/5 flex items-center justify-center cursor-pointer">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
 
-            <!-- Başlık -->
-            <div class="flex items-center gap-3 mb-5">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white shadow-lg shadow-amber-500/20">
+            <div class="flex items-center gap-3 mb-5 pr-8">
+                <div class="w-10 h-10 shrink-0 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 flex items-center justify-center text-white shadow-lg shadow-amber-500/20">
                     <i class="fa-solid fa-paper-plane"></i>
                 </div>
                 <div>
-                    <h3 class="text-lg font-bold font-gaming text-white">Yeni Video İsteği Gönder</h3>
+                    <h3 class="text-base sm:text-lg font-bold font-gaming text-white">Yeni Video İsteği Gönder</h3>
                     <p class="text-xs text-gray-400">Fikirlerin doğrudan Discord kanalımıza iletilecek!</p>
                 </div>
             </div>
 
-            <!-- Form -->
             <form id="requestForm" class="space-y-4">
                 <div>
                     <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider font-gaming mb-1.5">İstek Başlığı</label>
-                    <input type="text" id="reqTitle" required placeholder="Örn: Super Bear Adventure Gizli Sırlar" 
+                    <input type="text" id="reqTitle" required placeholder="Örn: Super Bear Adventure Gizli Sırlar"
                         class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-cyan-400 transition-colors">
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-gray-300 uppercase tracking-wider font-gaming mb-1.5">Açıklama / Detay</label>
-                    <textarea id="reqDesc" rows="4" required placeholder="Videoda ne yapmamı istersin? Detayları buraya yazabilirsin..." 
+                    <textarea id="reqDesc" rows="4" required placeholder="Videoda ne yapmamı istersin? Detayları buraya yazabilirsin..."
                         class="w-full px-4 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-cyan-400 transition-colors resize-none"></textarea>
                 </div>
 
-                <button type="submit" id="submitBtn" 
+                <button type="submit" id="submitBtn"
                     class="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold text-sm tracking-wide shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2 cursor-pointer mt-2">
                     <i class="fa-solid fa-paper-plane"></i>
                     <span>İsteği Gönder</span>
@@ -536,8 +535,7 @@
         </div>
     </div>
 
-    <!-- Footer -->
-    <footer class="w-full max-w-lg mt-10 text-center text-xs text-gray-500 py-4 z-10 fade-in-up" style="animation-delay: 0.5s;">
+    <footer class="w-full max-w-lg lg:max-w-xl mt-8 sm:mt-10 text-center text-xs text-gray-500 py-3 sm:py-4 z-10 fade-in-up" style="animation-delay: 0.5s;">
         <div class="flex items-center justify-center gap-2 mb-2 text-gray-400">
             <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
             <span class="font-gaming font-semibold tracking-wider text-gray-300">YUSUFIX &copy; <span id="currentYear"></span></span>
@@ -548,21 +546,36 @@
         </p>
     </footer>
 
-    <!-- Toast Popup for Notifications -->
-    <div id="toast" class="fixed bottom-6 z-50 flex items-center gap-3 bg-gray-900 border border-cyan-400/40 text-white px-5 py-3 rounded-2xl shadow-2xl shadow-cyan-500/20 backdrop-blur-xl">
-        <i class="fa-solid fa-circle-check text-green-400 text-lg" id="toastIcon"></i>
-        <span class="text-sm font-medium" id="toastText">Sayfa bağlantısı panoya kopyalandı!</span>
+    <div id="toast" class="fixed bottom-4 sm:bottom-6 left-3.5 right-3.5 sm:left-auto sm:right-auto z-50 flex items-center justify-center sm:justify-start gap-3 bg-gray-900 border border-cyan-400/40 text-white px-4 sm:px-5 py-3 rounded-2xl shadow-2xl shadow-cyan-500/20 backdrop-blur-xl">
+        <i class="fa-solid fa-circle-check text-green-400 text-lg shrink-0" id="toastIcon"></i>
+        <span class="text-xs sm:text-sm font-medium" id="toastText">Sayfa bağlantısı panoya kopyalandı!</span>
     </div>
 
-    <!-- JavaScript Interactive Effects -->
     <script>
-        // Set dynamic current year
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-        // 📌 BURAYA KENDİ DISCORD WEBHOOK URL'NİZİ YAPIŞTIRIN:
+        const YOUTUBE_CHANNEL_ID = "UClL2qLwiyBtstjTzktPTupQ";
+        const FALLBACK_AVATAR_URL = "https://www.designarena.ai/u/62b90fec-05a1-4552-a78b-2c3c0e076932";
+        const cacheBust = Math.floor(Date.now() / (1000 * 60 * 15));
+        const YOUTUBE_AVATAR_URL = `https://unavatar.io/youtube/${YOUTUBE_CHANNEL_ID}?v=${cacheBust}`;
+
+        const avatarImg = document.getElementById("channelAvatar");
+        const faviconLink = document.getElementById("siteFavicon");
+
+        if (avatarImg) {
+            avatarImg.onerror = () => {
+                avatarImg.onerror = null;
+                avatarImg.src = FALLBACK_AVATAR_URL;
+            };
+            avatarImg.src = YOUTUBE_AVATAR_URL;
+        }
+
+        if (faviconLink) {
+            faviconLink.href = YOUTUBE_AVATAR_URL;
+        }
+
         const DISCORD_WEBHOOK_URL = "https://broad-glade-c51c.yusufasaf-erozen16.workers.dev";
 
-        // Audio synthesizer using Web Audio API for sleek gaming UI sound effects
         let soundEnabled = true;
         const soundToggle = document.getElementById('soundToggle');
         const soundIcon = document.getElementById('soundIcon');
@@ -584,7 +597,7 @@
                 osc.type = type;
                 osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
                 osc.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + duration);
-                
+
                 gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
 
@@ -593,12 +606,9 @@
 
                 osc.start();
                 osc.stop(audioCtx.currentTime + duration);
-            } catch (e) {
-                // Audio context not allowed without prior user interaction
-            }
+            } catch (e) {}
         }
 
-        // Toggle Sound setting
         soundToggle.addEventListener('click', () => {
             soundEnabled = !soundEnabled;
             if (soundEnabled) {
@@ -611,7 +621,6 @@
             }
         });
 
-        // Add sound hover feedback to all buttons and cards
         document.querySelectorAll('a, button').forEach(el => {
             el.addEventListener('mouseenter', () => {
                 playUiSound(440, 'sine', 0.05);
@@ -621,7 +630,6 @@
             });
         });
 
-        // Modal Controls
         const requestModal = document.getElementById('requestModal');
         const openRequestModal = document.getElementById('openRequestModal');
         const closeModal = document.getElementById('closeModal');
@@ -640,7 +648,6 @@
             }
         });
 
-        // Webhook Submission Logic
         const requestForm = document.getElementById('requestForm');
         requestForm.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -658,7 +665,7 @@
 
             const payload = {
                 username: "YusufiX Video İstek Sistemi",
-                avatar_url: "https://www.designarena.ai/u/62b90fec-05a1-4552-a78b-2c3c0e076932",
+                avatar_url: YOUTUBE_AVATAR_URL,
                 embeds: [{
                     title: "🎬 Yeni Video İsteği Alındı!",
                     color: 0x00d2ff,
@@ -695,9 +702,8 @@
             }
         });
 
-        // 3D Tilt Effect on Avatar Card
         const logoCard = document.getElementById('logoCard');
-        if (logoCard) {
+        if (logoCard && window.matchMedia('(hover: hover)').matches) {
             logoCard.addEventListener('mousemove', (e) => {
                 const rect = logoCard.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
@@ -712,7 +718,6 @@
             });
         }
 
-        // Share / Copy Link functionality with Toast
         const copyBtn = document.getElementById('copyLinkBtn');
         copyBtn.addEventListener('click', () => {
             navigator.clipboard.writeText(window.location.href).then(() => {
@@ -746,17 +751,23 @@
             }, 2800);
         }
 
-        // Canvas Electric Particles Background Animation
         const canvas = document.getElementById('particleCanvas');
         const ctx = canvas.getContext('2d');
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-        let width = canvas.width = window.innerWidth;
-        let height = canvas.height = window.innerHeight;
+        let width = window.innerWidth;
+        let height = window.innerHeight;
 
-        window.addEventListener('resize', () => {
-            width = canvas.width = window.innerWidth;
-            height = canvas.height = window.innerHeight;
-        });
+        function resizeCanvas() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            canvas.width = Math.floor(width * dpr);
+            canvas.height = Math.floor(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
 
         class SparkParticle {
             constructor() {
@@ -772,7 +783,7 @@
                 this.opacity = Math.random() * 0.7 + 0.3;
                 this.life = Math.random() * 150 + 100;
                 this.age = 0;
-                
+
                 if (this.x < width / 2) {
                     this.color = Math.random() > 0.4 ? 'rgba(0, 210, 255,' : 'rgba(0, 100, 255,';
                 } else {
@@ -794,14 +805,16 @@
                 ctx.beginPath();
                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                 ctx.fillStyle = `${this.color} ${currentOpacity})`;
-                ctx.shadowBlur = 8;
-                ctx.shadowColor = this.color.includes('210') ? '#00d2ff' : '#ffb700';
+                if (width >= 768) {
+                    ctx.shadowBlur = 8;
+                    ctx.shadowColor = this.color.includes('210') ? '#00d2ff' : '#ffb700';
+                }
                 ctx.fill();
                 ctx.shadowBlur = 0;
             }
         }
 
-        const particleCount = Math.min(width < 768 ? 25 : 55, 60);
+        const particleCount = Math.min(width < 768 ? 22 : 55, 60);
         const particles = [];
         for (let i = 0; i < particleCount; i++) {
             const p = new SparkParticle();
